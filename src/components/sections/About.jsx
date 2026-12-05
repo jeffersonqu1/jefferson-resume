@@ -1,141 +1,107 @@
 import { RevealOnScroll } from "../RevealOnScroll"
+import { TiltCard } from "../TiltCard"
+
+const skillGroups = [
+  {
+    title: "Web Development",
+    skills: ["React", "Node.js", "Express", "HTML5", "CSS3", "SCSS", "jQuery", "Bootstrap", "TypeScript", "JavaScript"],
+    pillClass: "bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 hover:shadow-[0_2px_8px_rgba(59,130,246,0.25)]",
+    glowColor: "rgba(59, 130, 246, 0.16)",
+    spanClass: ""
+  },
+  {
+    title: "Programming & Databases",
+    skills: ["Python", "C#", "PHP", "Java", "Microsoft SQL Server", "MySQL", "MongoDB"],
+    pillClass: "bg-red-500/10 text-red-400 hover:bg-red-500/20 hover:shadow-[0_2px_8px_rgba(239,68,68,0.25)]",
+    glowColor: "rgba(239, 68, 68, 0.15)",
+    spanClass: ""
+  },
+  {
+    title: "AI & Agent Development",
+    skills: ["Claude Code", "Sub-Agent Architecture", "AI Agents", "Prompt Engineering", "Tool-based Workflows"],
+    pillClass: "bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 hover:shadow-[0_2px_8px_rgba(168,85,247,0.25)]",
+    glowColor: "rgba(168, 85, 247, 0.16)",
+    spanClass: ""
+  },
+  {
+    title: "Cloud & DevOps",
+    skills: ["Azure DevOps", "Azure Pipelines", "AWS", "Cloudflare", "CI/CD Automation"],
+    pillClass: "bg-green-500/10 text-green-400 hover:bg-green-500/20 hover:shadow-[0_2px_8px_rgba(34,197,94,0.25)]",
+    glowColor: "rgba(34, 197, 94, 0.15)",
+    spanClass: ""
+  },
+  {
+    title: "Tools",
+    skills: ["Git", "Bitbucket", "Jenkins", "NPM", "Yarn", "Composer", ".NET"],
+    pillClass: "bg-yellow-500/10 text-yellow-400 hover:bg-yellow-500/20 hover:shadow-[0_2px_8px_rgba(234,179,8,0.25)]",
+    glowColor: "rgba(234, 179, 8, 0.15)",
+    spanClass: "md:col-span-2"
+  }
+]
 
 export const About = () => {
-  const frontendSkills = ["React", "Node.js", "Express", "HTML5", "CSS3", "SCSS", "jQuery", "Bootstrap", "TypeScript", "JavaScript"]
-
-  const backendSkills = ["Python", "C#", "PHP", "Java", "Microsoft SQL Server", "MySQL", "MongoDB"]
-
-  const aiSkills = ["Claude Code", "Sub-Agent Architecture", "AI Agents", "Prompt Engineering", "Tool-based Workflows"]
-
-  const cloudDevOpsSkills = ["Azure DevOps", "Azure Pipelines", "AWS", "Cloudflare", "CI/CD Automation"]
-
-  const toolsSkills = ["Git", "Bitbucket", "Jenkins", "NPM", "Yarn", "Composer", ".NET"]
-
   return (
     <section id="about" className="min-h-screen flex items-center justify-center py-20">
       <RevealOnScroll>
-        <div className="max-w-3xl mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-8 bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent text-center">About Me</h2>
+        <div className="max-w-4xl mx-auto px-4">
+          <h2 className="text-3xl md:text-4xl font-bold mb-10 bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent text-center">
+            About Me
+          </h2>
 
-          <div className="rounded-xl p-8 border-white/10 border hover:-translate-y-1 transition-all">
-            <p className="text-gray-300 mb-6">Full Stack Software Developer with 5+ years of experience building enterprise web applications, cloud-native microservices, and scalable REST APIs using C#, .NET, React, TypeScript, and Node.js. Experienced in SQL Server database design, Azure DevOps CI/CD, and Agile software delivery.</p>
-            <p className="text-gray-300 mb-6">Passionate about AI-assisted software engineering, leveraging Claude Code, GitHub Copilot, and multi-agent workflows to accelerate development and improve engineering productivity.</p>
+          <div className="rounded-2xl p-6 sm:p-8 bg-white/[0.02] backdrop-blur-md border border-white/10 shadow-[0_0_40px_rgba(6,182,212,0.05)]">
+            <p className="text-gray-300 leading-relaxed mb-4">
+              Full Stack Software Developer with 5+ years of experience building enterprise web applications, cloud-native microservices, and scalable REST APIs using C#, .NET, React, TypeScript, and Node.js. Experienced in SQL Server database design, Azure DevOps CI/CD, and Agile software delivery.
+            </p>
+            <p className="text-gray-300 leading-relaxed mb-8">
+              Passionate about AI-assisted software engineering, leveraging Claude Code, GitHub Copilot, and multi-agent workflows to accelerate development and improve engineering productivity.
+            </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="rounded-xl p-6 hover:-translate-y-1 transition-all">
-                <h3 className="text-xl font-bold mb-4"> Web Development </h3>
-                <div className="flex flex-wrap gap-2">
-                  {frontendSkills.map((tech, key) => (
-                    <span
-                      key={key}
-                      className="bg-blue-500/10 text-blue-400 py-1 px-3 rounded-full text-sm hover:bg-blue-500/20
-                                    hover:shadow-[0_2px_8px_rgba(59,130,246,0.2)] transition
-                    "
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="rounded-xl p-6 hover:-translate-y-1 transition-all">
-                <h3 className="text-xl font-bold mb-4"> Programming & Databases</h3>
-                <div className="flex flex-wrap gap-2">
-                  {backendSkills.map((tech, key) => (
-                    <span
-                      key={key}
-                      className="bg-red-500/10 text-red-400 py-1 px-3 rounded-full text-sm hover:bg-red-500/20
-                                    hover:shadow-[0_2px_8px_rgba(239,68,68,0.2)] transition
-                    "
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="rounded-xl p-6 hover:-translate-y-1 transition-all">
-                <h3 className="text-xl font-bold mb-4"> AI & Agent Development</h3>
-                <div className="flex flex-wrap gap-2">
-                  {aiSkills.map((tech, key) => (
-                    <span
-                      key={key}
-                      className="bg-purple-500/10 text-purple-400 py-1 px-3 rounded-full text-sm hover:bg-purple-500/20
-                                    hover:shadow-[0_2px_8px_rgba(168,85,247,0.2)] transition
-                    "
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="rounded-xl p-6 hover:-translate-y-1 transition-all">
-                <h3 className="text-xl font-bold mb-4"> Cloud & DevOps</h3>
-                <div className="flex flex-wrap gap-2">
-                  {cloudDevOpsSkills.map((tech, key) => (
-                    <span
-                      key={key}
-                      className="bg-green-500/10 text-green-400 py-1 px-3 rounded-full text-sm hover:bg-green-500/20
-                                    hover:shadow-[0_2px_8px_rgba(34,197,94,0.2)] transition
-                    "
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="rounded-xl p-6 hover:-translate-y-1 transition-all md:col-span-2">
-                <h3 className="text-xl font-bold mb-4"> Tools</h3>
-                <div className="flex flex-wrap gap-2">
-                  {toolsSkills.map((tech, key) => (
-                    <span
-                      key={key}
-                      className="bg-yellow-500/10 text-yellow-400 py-1 px-3 rounded-full text-sm hover:bg-yellow-500/20
-                                    hover:shadow-[0_2px_8px_rgba(234,179,8,0.2)] transition
-                    "
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {skillGroups.map((group) => (
+                <TiltCard
+                  key={group.title}
+                  glowColor={group.glowColor}
+                  maxTilt={5}
+                  className={`rounded-xl p-6 bg-white/[0.025] border border-white/10 hover:border-white/20 ${group.spanClass}`}
+                >
+                  <h3 className="text-lg font-bold text-gray-100 mb-4">{group.title}</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {group.skills.map((tech) => (
+                      <span
+                        key={tech}
+                        className={`py-1 px-3 rounded-full text-sm transition ${group.pillClass}`}
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </TiltCard>
+              ))}
             </div>
           </div>
 
-          <div className="grid mt-8">
-            <div className="p-6 rounded-xl border-white/10 border hover:-translate-y-1 transition-all">
-              <h3 className="text-xl font-bold mb-4"> 🏫 Education </h3>
-              <ul className="list-disc list-inside text-gray-300 space-y-2">
-                <li>
-                  <strong> Master of Applied Science — Computer Engineering</strong> - Memorial University of Newfoundland, St. John's NL
+          <div className="mt-6">
+            <TiltCard
+              glowColor="rgba(6, 182, 212, 0.16)"
+              maxTilt={4}
+              className="p-6 sm:p-8 rounded-2xl bg-white/[0.025] backdrop-blur-md border border-white/10 hover:border-cyan-400/30"
+            >
+              <h3 className="text-xl font-bold mb-4 text-gray-100">Education</h3>
+              <ul className="space-y-3 text-gray-300">
+                <li className="flex items-start gap-3">
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
+                  <span>
+                    <strong className="text-white">Master of Applied Science — Computer Engineering</strong> — Memorial University of Newfoundland, St. John&apos;s NL
+                  </span>
                 </li>
-                <li>
-                  <strong> Bachelor of Computer Science</strong> - Vellore Institute of Technology, India
+                <li className="flex items-start gap-3">
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
+                  <span>
+                    <strong className="text-white">Bachelor of Computer Science</strong> — Vellore Institute of Technology, India
+                  </span>
                 </li>
               </ul>
-            </div>
-            {/* <div className="p-6 rounded-xl border-white/10 border hover:-translate-y-1 transition-all">
-              <h3 className="text-xl font-bold mb-4"> 💼 Work Experience </h3>
-              <div className="space-y-4 text-gray-300">
-                <div>
-                  <h4 className="font-semibold"> Software Developer at Genoa Design International (2022 - Present) </h4>
-                  <section className="ml-2 mt-1 space-y-1">
-                    <p>• Ability to develop application using React, SCSS/CSS3, C#, and database management</p>
-                    <p>• Developed and maintained microservices for cloud-based applications.</p>
-                    <p>• Able to work with team to understand demands and collaborating with team to develop solutions.</p>
-                    <p>• Experience with designing the application using wire framing tool like Balsamiq to meet the requirements.</p>
-                    <p>• Able to use Azure DevOps for versioning control, project management, tasks management and pipeline implementation.</p>
-                    <p>• Ability to operate some applications and services in Azure including integrating with Azure Active Directory for authentication.</p>
-                    <p>• Strong skills to develop reusable components and to flexible use components library to meet the requirements.</p>
-                    <p>• Ability to use Graph Databse (Neo4j) to develope database on demand and operate and migrate data as needed.</p>
-                  </section>
-                </div>
-
-                
-              </div>
-            </div> */}
+            </TiltCard>
           </div>
         </div>
       </RevealOnScroll>

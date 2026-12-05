@@ -1,9 +1,7 @@
 import { RevealOnScroll } from "../RevealOnScroll"
-import ThreeDSlider from "../ThreeDSlider"
 import GenoaImg from "../../assets/images/GenoaDesign.jpg"
 import WaterWerksImg from "../../assets/images/WaterWerksAgency.jpg"
 import JACImg from "../../assets/images/JAC.jpg"
-import MemorialImg from "../../assets/images/MemorialLogo.jpg"
 import MemorialLogo from "../../assets/images/MemorialLogo.png"
 
 export const Projects = () => {
@@ -31,8 +29,13 @@ export const Projects = () => {
       <RevealOnScroll>
         <div className="max-w-5xl mx-auto px-4">
           <h2 className="text-3xl font-bold mb-8 bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent text-center"> Work</h2>
-          <div>
-            <ThreeDSlider slides={slides} />
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {slides.map((slide) => (
+              <div key={slide.title} className="p-4 rounded-xl border border-white/10 text-center">
+                <img src={slide.image} alt={slide.title} className="w-16 h-16 mx-auto object-contain rounded-lg mb-2" />
+                <p className="text-sm text-gray-300">{slide.title}</p>
+              </div>
+            ))}
             {/* <div className="p-6 rounded-xl border border-white/10 hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-[0_2px_8px_rgba(59,130,246,0.2)] transition">
               <h3 className="text-xl font-bold mb-2"> Cloud Platform</h3>
               <p className="text-gray-400 mb-4">Scalable cloud infrastructure management with real-time monitoring and automated scaling.</p>

@@ -6,7 +6,6 @@ const navLinks = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
-  { id: "timeline", label: "Timeline" },
 ]
 
 function scrollToSection(id, navigate, location) {

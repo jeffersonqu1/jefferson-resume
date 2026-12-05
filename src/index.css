@@ -9,35 +9,6 @@ body {
   color: #f3f4f6;
 }
 
-@layer utilities {
-  @keyframes blink {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0;
-    }
-  }
-
-  .animate-blink {
-    animation: blink 0.8s step-end infinite;
-  }
-
-  @keyframes loading {
-    0% {
-      transform: translateX(-100%);
-    }
-    100% {
-      transform: translateX(250%);
-    }
-  }
-
-  .animate-loading-bar {
-    animation: loading 0.8s ease infinite;
-  }
-}
-
 .reveal {
   opacity: 0;
   transform: translateY(20px);
@@ -47,4 +18,46 @@ body {
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+.career-stage {
+  --carousel-step: 135px;
+}
+
+@media (min-width: 640px) {
+  .career-stage {
+    --carousel-step: 205px;
+  }
+}
+
+@media (min-width: 768px) {
+  .career-stage {
+    --carousel-step: 235px;
+  }
+}
+
+@keyframes careerPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.career-panel-enter {
+  animation: careerPanelIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .career-panel-enter {
+    animation: none;
+  }
 }
