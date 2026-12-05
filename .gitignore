@@ -1,2 +1,7 @@
-/dist
-/node_modules
+# Build & Dependencies
+dist/
+node_modules/
+
+# OS & Logs
+.DS_Store
+*.log

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react"
+import { lazy, Suspense, useState } from "react"
 import { Routes, Route } from "react-router-dom"
 import "./App.css"
 import { Navbar } from "./components/Navbar"
@@ -6,8 +6,6 @@ import { MobileMenu } from "./components/MobileMenu"
 import { Home } from "./components/sections/Home"
 import { About } from "./components/sections/About"
 import "./index.css"
-import AOS from "aos"
-import "aos/dist/aos.css"
 import Rain from "./components/Rain"
 import { Experience } from "./components/sections/Experience"
 import BackgroundMusic from "./components/BackgroundMusic"
@@ -17,14 +15,6 @@ const ThreeDViewer = lazy(() => import("./pages/ThreeDViewer"))
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      easing: "ease-in-out",
-      once: true
-    })
-  }, [])
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-gray-200 overflow-x-hidden">
