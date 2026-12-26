@@ -5,28 +5,8 @@ import { TiltCard } from "../TiltCard"
 import GenoaImg from "../../assets/images/GenoaDesign.jpg"
 import WaterWerksImg from "../../assets/images/WaterWerksAgency.jpg"
 import JACImg from "../../assets/images/JAC.jpg"
-import MemorialLogo from "../../assets/images/MemorialLogo.png"
 
 const careerMilestones = [
-  {
-    id: "memorial-2019",
-    image: MemorialLogo,
-    year: "2019",
-    yearLabel: "2019",
-    title: "Java-based Application Developer",
-    company: "Memorial University",
-    period: "2019",
-    summary:
-      "Built a geospatial radar data desktop application visualizing large-scale radar files and real-time movement trajectories.",
-    metrics: ["Massive Radar Datasets", "North-Up Orientation", "Google Maps Integration"],
-    tech: ["Java", "Google Maps API", "Geospatial Data", "Data Visualization"],
-    details: [
-      "Developed a Java-based application to parse and display radar metadata and operational details.",
-      "Implemented a north-up orientation function for accurate geospatial alignment.",
-      "Built movement visualization pipelines processing massive radar datasets.",
-      "Displayed tracked positions directly on Google Maps from provided radar files."
-    ]
-  },
   {
     id: "jac-2020",
     image: JACImg,
@@ -34,14 +14,15 @@ const careerMilestones = [
     yearLabel: "2020 – 2021",
     title: "Full Stack Web Developer",
     company: "JAC.We Create",
+    location: "St. John's, NL",
     period: "Dec 2020 – Sept 2021",
     summary:
-      "Executed full-stack web engineering across agency client projects while managing cloud hosting and edge performance.",
-    metrics: ["Multi-Client Delivery", "AWS & Cloudflare Ops"],
+      "Maintained and enhanced large-scale client websites with modular WordPress architecture while managing cloud hosting and deployments.",
+    metrics: ["Large-Scale Client Websites", "AWS & Cloudflare Ops"],
     tech: ["WordPress", "PHP", "JavaScript", "AWS", "Cloudflare", "cPanel"],
     details: [
-      "Delivered full-stack enhancements across multiple client websites, improving page performance, maintainability, and customer satisfaction.",
-      "Built modular, reusable WordPress themes and managed hosting infrastructure across AWS, Cloudflare, and cPanel."
+      "Maintained and enhanced large-scale client websites, building modular, reusable WordPress themes.",
+      "Managed cloud hosting infrastructure and deployments across AWS, Cloudflare, and cPanel."
     ]
   },
   {
@@ -51,15 +32,15 @@ const careerMilestones = [
     yearLabel: "2021 – 2022",
     title: "Full Stack Web Developer",
     company: "WaterWerks Agency",
+    location: "St. John's, NL",
     period: "Oct 2021 – Jul 2022",
     summary:
-      "Shipped full-stack SPAs, modular block themes, and performant backend APIs powering 10+ production client platforms.",
-    metrics: ["10+ Production Websites", "Improved API Latency"],
-    tech: ["React", "MongoDB", "Node.js", "WordPress Blocks", "REST APIs"],
+      "Delivered responsive full-stack web features, reusable WordPress block themes, React/MongoDB SPAs, and Node.js/Express RESTful APIs.",
+    metrics: ["Production Client Websites", "Full-Stack SPAs & APIs"],
+    tech: ["React", "Node.js", "Express", "MongoDB", "WordPress Blocks", "REST APIs"],
     details: [
-      "Delivered full-stack development across 10+ production websites, implementing new features and performance improvements.",
-      "Built reusable WordPress block-based themes and React/MongoDB single-page applications for scalable client projects.",
-      "Built backend services supporting over 10 production client websites with improved API response times and maintainable architecture."
+      "Delivered full-stack web features, responsive UIs, and performance improvements across multiple production client websites.",
+      "Built reusable WordPress block themes, React/MongoDB single-page applications, and Node.js/Express RESTful APIs."
     ]
   },
   {
@@ -69,20 +50,18 @@ const careerMilestones = [
     yearLabel: "2022 – Present",
     title: "Software Developer",
     company: "Genoa Design International",
+    location: "Mount Pearl, NL",
     period: "Sept 2022 – Present",
     summary:
-      "Architecting cloud-native .NET microservices, Azure DevOps pipelines, and AI agent workflows supporting mission-critical marine engineering systems.",
-    metrics: ["200+ Internal Users", "40% Faster Releases", "80% Fewer Prod Bugs"],
-    tech: ["C#", ".NET", "ASP.NET Core", "React", "SQL Server", "Azure DevOps", "xUnit", "Claude Code"],
+      "Building AI-driven developer tools, multi-agent automation workflows, C#/.NET cloud microservices, and 3D ship model engineering data systems.",
+    metrics: ["AI Agent Tooling & RAG", "10-Person Engineering Team", "3D Ship Model Systems"],
+    tech: ["Claude Code", "GitHub Copilot", "RAG", "C#", ".NET", "SQL Server", "Azure DevOps", "xUnit"],
     details: [
-      "Designed, developed, and maintained cloud-native microservices using C# and .NET, supporting mission-critical engineering applications for more than 200 internal users.",
-      "Designed and implemented secure RESTful APIs using ASP.NET Core, enabling integration across enterprise engineering systems.",
-      "Designed and optimized Microsoft SQL Server database models for complex application workflows, to support faster reporting for downstream teams.",
-      "Implemented CI/CD pipelines in Azure DevOps and Azure Pipelines, reducing release time by 40%.",
-      "Performed unit and integration testing with xUnit, reducing production bugs by 80%.",
-      "Owned the full Agile development lifecycle from requirements analysis through deployment across many sprints/releases.",
-      "Built AI-driven developer tools with Claude Code and GitHub Copilot — combining LLM orchestration, prompt engineering, and RAG pipelines — to automate repetitive workflows and cut manual research time.",
-      "Designed AI agent workflows using Claude Code, tool calling, context management, and sub-agent orchestration to automate multi-step engineering tasks."
+      "Built AI-driven developer tools with Claude Code and GitHub Copilot (LLM orchestration, prompt engineering, RAG) to automate repetitive engineering and file-processing workflows.",
+      "Designed agent-based architectures (skills, tools, sub-agents) with structured tool-calling and context management for autonomous multi-step task delegation.",
+      "Developed cloud-based microservices and RESTful APIs in C#/.NET supporting core enterprise systems for a 10-person engineering team.",
+      "Focused on 3D ship model detail design and engineering file management, ensuring version accuracy, structural consistency, and streamlined asset organization.",
+      "Optimized Microsoft SQL Server schemas and implemented CI/CD pipelines in Azure DevOps with xUnit testing across Agile sprints."
     ]
   }
 ]
@@ -97,7 +76,7 @@ export const Experience = () => {
         <div className="max-w-5xl w-full mx-auto px-4">
           <div className="text-center mb-10">
             <p className="text-xs sm:text-sm font-medium tracking-widest uppercase text-cyan-400 mb-2">
-              2019 — Present
+              2020 — Present
             </p>
             <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">
               Career Journey &amp; Experience
@@ -132,6 +111,7 @@ export const Experience = () => {
                     <h3 className="text-xl sm:text-2xl font-bold text-white">{activeRole.title}</h3>
                     <p className="text-sm sm:text-base font-medium bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
                       {activeRole.company}
+                      {activeRole.location ? ` · ${activeRole.location}` : ""}
                     </p>
                   </div>
                 </div>

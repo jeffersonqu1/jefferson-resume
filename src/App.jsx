@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from "react"
-import { Routes, Route } from "react-router-dom"
+import { Routes, Route, Navigate } from "react-router-dom"
 import "./App.css"
 import { Navbar } from "./components/Navbar"
 import { MobileMenu } from "./components/MobileMenu"
@@ -11,7 +11,7 @@ import { Experience } from "./components/sections/Experience"
 import BackgroundMusic from "./components/BackgroundMusic"
 import Footer from "./components/sections/Footer"
 
-const ThreeDViewer = lazy(() => import("./pages/ThreeDViewer"))
+const EngineeringProjects = lazy(() => import("./pages/EngineeringProjects"))
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -29,20 +29,21 @@ function App() {
               <About />
               <Rain />
               <Experience />
-              <BackgroundMusic />
               <Footer />
             </>
           }
         />
         <Route
-          path="/3d-viewer"
+          path="/projects"
           element={
-            <Suspense fallback={<div className="h-screen flex items-center justify-center text-gray-400">Loading 3D Viewer...</div>}>
-              <ThreeDViewer />
+            <Suspense fallback={<div className="h-screen flex items-center justify-center text-gray-400">Loading Engineering Projects...</div>}>
+              <EngineeringProjects />
             </Suspense>
           }
         />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <BackgroundMusic />
     </div>
   )
 }

@@ -4,20 +4,28 @@ import "../../App.css"
 
 export default function Footer() {
   return (
-    <footer className="footer ">
+    <footer className="footer border-t border-white/5">
       <div className="footer-content">
-        {/* LinkedIn */}
-        <a href="https://www.linkedin.com/in/zhaopeng-qu/" target="_blank" rel="noopener noreferrer" className="footer-icon">
+        <a
+          href="https://www.linkedin.com/in/zhaopeng-qu/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          className="footer-icon"
+        >
           <FaLinkedin />
         </a>
 
-        {/* Email */}
-        <a href="mailto:jeffersonqu0428@gmail.com" className="footer-icon">
+        <a
+          href="mailto:Jeffersonqu0428@gmail.com"
+          aria-label="Email Jefferson Qu"
+          className="footer-icon"
+        >
           <FaEnvelope />
         </a>
       </div>
 
-      <p className="footer-text text-gray-200">© 2026 Jefferson Qu.</p>
+      <p className="footer-text text-gray-500 mt-1">© 2026 Jefferson Qu.</p>
     </footer>
   )
 }

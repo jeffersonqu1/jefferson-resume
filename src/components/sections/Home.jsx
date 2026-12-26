@@ -1,6 +1,9 @@
 import { lazy, Suspense } from "react"
+import { Link } from "react-router-dom"
+import { FaDownload } from "react-icons/fa"
 
 const HeroScene3D = lazy(() => import("../HeroScene3D"))
+const resumePdfUrl = `${import.meta.env.BASE_URL}Jefferson_Qu_Resume_FullStack_AI.pdf`
 
 function scrollToId(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
@@ -15,18 +18,18 @@ export const Home = () => {
           <div className="lg:col-span-7 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/25 text-cyan-300 text-xs sm:text-sm font-medium tracking-wider uppercase mb-6">
               <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-              Software Developer
+              Full-Stack Software Developer &middot; AI Engineering
             </div>
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent leading-tight">
-              Hi, I&apos;m Zhaopeng Qu
+              Hi, I&apos;m Jefferson Qu
             </h1>
 
-            <p className="text-gray-400 text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
-              Experienced in building scalable cloud applications, microservices, and full-stack web systems. Skilled in React, C#, Node.js, and SQL-based database systems with hands-on experience designing APIs and implementing CI/CD pipelines in Azure environments. Passionate about leveraging AI and large language models to build intelligent, user-centric applications.
+            <p className="text-gray-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+              Full-Stack Software Developer with 5+ years of experience building scalable web applications, enterprise systems, and cloud-based microservices with React, Node.js, C#, .NET, and SQL Server. Focused on AI-assisted engineering — multi-agent orchestration, RAG pipelines, and automated developer tooling using Claude Code, GitHub Copilot, and Antigravity CLI.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
               <button
                 type="button"
                 onClick={() => scrollToId("experience")}
@@ -34,6 +37,12 @@ export const Home = () => {
               >
                 Explore Career 3D
               </button>
+              <Link
+                to="/projects"
+                className="px-6 py-3 rounded-lg font-medium text-sm sm:text-base text-purple-200 border border-purple-400/35 bg-purple-500/10 hover:bg-purple-500/20 hover:border-purple-400/65 shadow-[0_0_20px_rgba(168,85,247,0.16)] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
+              >
+                Engineering Projects &rarr;
+              </Link>
               <button
                 type="button"
                 onClick={() => scrollToId("about")}
@@ -41,6 +50,14 @@ export const Home = () => {
               >
                 About &amp; Skills
               </button>
+              <a
+                href={resumePdfUrl}
+                download="Jefferson_Qu_Resume_FullStack_AI.pdf"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg font-medium text-sm sm:text-base text-gray-200 border border-white/15 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/35 hover:text-white transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              >
+                <FaDownload className="text-xs text-cyan-400" />
+                Resume PDF
+              </a>
             </div>
           </div>
 

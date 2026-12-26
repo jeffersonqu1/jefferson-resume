@@ -26,6 +26,12 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .rain {
+    display: none;
+  }
+}
+
 /* Footer */
 .footer {
   width: 100%;

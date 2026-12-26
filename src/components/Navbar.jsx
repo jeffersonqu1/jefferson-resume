@@ -1,9 +1,8 @@
 import { useEffect } from "react"
-import { useNavigate, useLocation } from "react-router-dom"
+import { Link, useNavigate, useLocation } from "react-router-dom"
 import Logo from "../assets/images/jqu-logo.svg"
 
 const navLinks = [
-  { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
 ]
@@ -29,7 +28,7 @@ export const Navbar = ({ menuOpen, setMenuOpen }) => {
 
   return (
     <nav className="fixed top-0 w-full z-40 bg-[rgba(10,10,10,0.92)] backdrop-blur-md border-b border-white/5">
-      <div className="max-w-5xl mx-auto px-4">
+      <div className="max-w-6xl mx-auto px-4">
         <div className="flex justify-between items-center h-16">
           <a
             href="#"
@@ -60,38 +59,16 @@ export const Navbar = ({ menuOpen, setMenuOpen }) => {
                 {label}
               </a>
             ))}
-            <a
-              href="https://3d-model-viewer-opal-iota.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-white text-sm font-medium tracking-wide uppercase transition-colors duration-200"
+            <Link
+              to="/projects"
+              className={`text-sm font-medium tracking-wide uppercase transition-colors duration-200 ${
+                location.pathname === "/projects"
+                  ? "text-cyan-300"
+                  : "text-gray-400 hover:text-white"
+              }`}
             >
-              3D Viewer
-            </a>
-            <a
-              href="https://picture-compression-ruddy.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-white text-sm font-medium tracking-wide uppercase transition-colors duration-200"
-            >
-              Picture Compressor
-            </a>
-            <a
-              href="https://frontend-five-gamma-49.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-white text-sm font-medium tracking-wide uppercase transition-colors duration-200"
-            >
-              Drawing Different
-            </a>
-            <a
-              href="https://docflow-app-zeta.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-white text-sm font-medium tracking-wide uppercase transition-colors duration-200"
-            >
-              Doc Flow
-            </a>
+              Projects
+            </Link>
           </div>
         </div>
       </div>

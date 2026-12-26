@@ -1,28 +1,33 @@
-import React from "react"
+import { useMemo } from "react"
 import "../App.css"
 
+const DROP_COUNT = 48
+
 const Rain = () => {
-  const drops = new Array(100).fill(0) // 100 raindrops
+  const drops = useMemo(
+    () =>
+      Array.from({ length: DROP_COUNT }, (_, i) => ({
+        id: i,
+        left: `${(Math.random() * 100).toFixed(2)}vw`,
+        duration: `${(0.6 + Math.random() * 0.9).toFixed(2)}s`,
+        delay: `${(Math.random() * 2).toFixed(2)}s`
+      })),
+    []
+  )
 
   return (
-    <div className="rain">
-      {drops.map((_, i) => {
-        const left = Math.random() * 100 // random X position
-        const duration = 0.5 + Math.random() * 1 // fall speed
-        const delay = Math.random() * 2
-
-        return (
-          <div
-            key={i}
-            className="drop"
-            style={{
-              left: `${left}vw`,
-              animationDuration: `${duration}s`,
-              animationDelay: `${delay}s`
-            }}
-          />
-        )
-      })}
+    <div className="rain" aria-hidden="true">
+      {drops.map((drop) => (
+        <div
+          key={drop.id}
+          className="drop"
+          style={{
+            left: drop.left,
+            animationDuration: drop.duration,
+            animationDelay: drop.delay
+          }}
+        />
+      ))}
     </div>
   )
 }
