@@ -26,7 +26,7 @@ export const Home = () => {
             </h1>
 
             <p className="text-gray-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
-              Full-Stack Software Developer with 5+ years of experience building scalable web applications, enterprise systems, and cloud-based microservices with React, Node.js, C#, .NET, and SQL Server. Focused on AI-assisted engineering — multi-agent orchestration, RAG pipelines, and automated developer tooling using Claude Code, GitHub Copilot, and Antigravity CLI.
+              5+ years building scalable full-stack web systems, cloud microservices, and AI-assisted developer tooling — bridging enterprise C#/.NET &amp; React engineering with multi-agent workflows.
             </p>
 
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
