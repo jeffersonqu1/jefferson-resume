@@ -52,6 +52,12 @@ export default function AIAssistant() {
   }, [messages, loading])
 
   useEffect(() => {
+    const onOpenEvent = () => setOpen(true)
+    window.addEventListener("open-ai-assistant", onOpenEvent)
+    return () => window.removeEventListener("open-ai-assistant", onOpenEvent)
+  }, [])
+
+  useEffect(() => {
     if (!open) return
     const onKeyDown = (e) => {
       if (e.key === "Escape") setOpen(false)

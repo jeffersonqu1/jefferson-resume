@@ -36,14 +36,14 @@ export const portfolioKnowledge = [
       "ai", "agent", "agents", "sub-agent", "multi-agent", "rag", "llm", "mcp",
       "claude", "claude code", "copilot", "github copilot", "antigravity", "agy",
       "prompt", "prompt engineering", "tool calling", "function calling", "orchestration",
-      "人工智能", "大模型", "智能体", "多智能体", "提示词", "检索增强", "自动化"
+      "gemini", "gemini api", "人工智能", "大模型", "智能体", "多智能体", "提示词", "检索增强", "自动化"
     ],
     summaryEn:
-      "Jefferson specializes in AI-assisted engineering: Claude Code, GitHub Copilot, Antigravity CLI (agy), Sub-Agent Architecture, Prompt Engineering, RAG pipelines, structured Tool/Function Calling, and MCP — applied daily to automate engineering and file-processing workflows.",
+      "Jefferson specializes in AI-assisted engineering: Claude Code, GitHub Copilot, Antigravity CLI (agy), Sub-Agent Architecture, Prompt Engineering, RAG pipelines, structured Tool/Function Calling, MCP, and Gemini API — applied daily to automate engineering and file-processing workflows.",
     summaryZh:
-      "Jefferson 在 AI 工程领域的核心技术栈包括：Claude Code、GitHub Copilot、Antigravity CLI (agy)、子智能体架构、Prompt Engineering、RAG 检索增强管道、结构化 Tool/Function Calling 与 MCP，并已深度落地于日常研发与文件处理自动化。",
+      "Jefferson 在 AI 工程领域的核心技术栈包括：Claude Code、GitHub Copilot、Antigravity CLI (agy)、子智能体架构、Prompt Engineering、RAG 检索增强管道、结构化 Tool/Function Calling、MCP 与 Gemini API，并已深度落地于日常研发与文件处理自动化。",
     facts: [
-      "AI & Agent Engineering: Claude Code, GitHub Copilot, Antigravity CLI (agy), Sub-Agent Architecture, Prompt Engineering, RAG, Tool/Function Calling, MCP."
+      "AI & Agent Engineering: Claude Code, GitHub Copilot, Antigravity CLI (agy), Sub-Agent Architecture, Prompt Engineering, RAG, Tool/Function Calling, MCP, Gemini API."
     ],
     action: {
       label: "See AI Skills",
@@ -131,6 +131,31 @@ export const portfolioKnowledge = [
       labelZh: "查看全部工作经历",
       type: "section",
       target: "experience"
+    }
+  },
+  {
+    id: "proj_ai_chatbot",
+    category: "Projects",
+    title: "Hybrid RAG AI Portfolio Assistant",
+    titleZh: "混合架构 RAG AI 网站助手",
+    keywords: [
+      "chatbot", "chat", "bot", "assistant", "how were you built", "yourself",
+      "gemini", "cloudflare", "worker", "workers", "proxy", "rate limit", "cors",
+      "fallback", "search", "bilingual", "机器人", "对话", "聊天", "怎么做的", "架构", "代理", "搜索"
+    ],
+    summaryEn:
+      "This live Hybrid RAG AI Portfolio Assistant (React, Gemini API, Cloudflare Workers) combines a zero-cost bilingual (EN/ZH) client-side RAG search engine and deep-link site navigation with a Cloudflare Workers serverless proxy enforcing CORS allowlists, per-IP rate limiting, server-side secret isolation, and automatic local fallback.",
+    summaryZh:
+      "本网站的混合架构 RAG AI 助手（React、Gemini API、Cloudflare Workers）结合了零成本中英文客户端 RAG 检索、站内深链跳转与 Cloudflare Workers 边缘代理，具备严格 CORS 白名单、单 IP 限流、服务端密钥隔离以及免费额度触顶自动降级到本地引擎的能力。",
+    facts: [
+      "Project: Hybrid RAG AI Portfolio Assistant (React, Gemini API, Cloudflare Workers).",
+      "Architecture: Client-side bilingual RAG retrieval + Cloudflare Workers edge proxy (CORS allowlist, per-IP rate limiting, server-side GEMINI_API_KEY isolation) + automatic local fallback ($0 cost)."
+    ],
+    action: {
+      label: "View AI Assistant Architecture",
+      labelZh: "查看 AI 助手项目详情",
+      type: "route",
+      target: "/projects"
     }
   },
   {

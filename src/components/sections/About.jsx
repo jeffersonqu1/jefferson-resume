@@ -40,7 +40,8 @@ const skillGroups = [
       "Prompt Engineering",
       "RAG",
       "Tool/Function Calling",
-      "MCP"
+      "MCP",
+      "Gemini API"
     ],
     pillClass: "bg-purple-500/10 text-purple-300 hover:bg-purple-500/20 hover:shadow-[0_2px_8px_rgba(168,85,247,0.25)]",
     glowColor: "rgba(168, 85, 247, 0.16)",
@@ -92,7 +93,7 @@ const skillGroups = [
       "Azure DevOps",
       "Azure Pipelines",
       "AWS",
-      "Cloudflare",
+      "Cloudflare Workers",
       "CI/CD",
       "Git",
       "Bitbucket",

@@ -8,12 +8,14 @@ import {
   FaCube,
   FaCogs,
   FaRobot,
+  FaComments,
   FaCompressArrowsAlt,
   FaPalette,
   FaFileAlt
 } from "react-icons/fa"
 import { TiltCard } from "../components/TiltCard"
 import Footer from "../components/sections/Footer"
+import chatbotVisual from "../assets/images/projects/hybrid-rag-ai-chatbot.webp"
 import viewerVisual from "../assets/images/projects/ai-3d-model-viewer.webp"
 import godotVisual from "../assets/images/projects/godot-mmorpg-pipeline.webp"
 import unityVisual from "../assets/images/projects/unity-ai-workflow.webp"
@@ -21,6 +23,34 @@ import unityVisual from "../assets/images/projects/unity-ai-workflow.webp"
 const filterCategories = ["All", "AI & 3D", "Game & Tooling", "Live Web Apps"]
 
 const featuredProjects = [
+  {
+    id: "hybrid-rag-ai-chatbot",
+    title: "Hybrid RAG AI Portfolio Assistant",
+    eyebrow: "Gemini API · Cloudflare Workers · $0 Architecture",
+    categories: ["AI & 3D"],
+    accent: "blue",
+    glowColor: "rgba(59, 130, 246, 0.2)",
+    badgeClass: "bg-blue-500/10 text-blue-300 border-blue-400/30",
+    pillClass: "bg-blue-500/10 text-blue-300 border-blue-400/20",
+    image: chatbotVisual,
+    imageAlt: "Hybrid RAG AI Portfolio Assistant connecting React chat UI through Cloudflare Workers edge security to Gemini API and local RAG",
+    icon: FaComments,
+    summary:
+      "Architected and deployed a zero-cost bilingual (EN/ZH) AI chatbot and site-search engine for this live portfolio—combining client-side RAG retrieval and deep-link navigation with a Cloudflare Workers serverless proxy.",
+    workflowSteps: [
+      "Client-Side RAG",
+      "Cloudflare Edge Proxy",
+      "Gemini Free Tier",
+      "Auto Local Fallback"
+    ],
+    highlights: [
+      "Built a structured bilingual (EN/ZH) knowledge base with weighted token/bigram retrieval and clickable section/page deep-link actions.",
+      "Deployed a Cloudflare Workers edge proxy isolating GEMINI_API_KEY server-side with strict CORS allowlists, per-IP rate limiting, and token caps.",
+      "Engineered automatic graceful fallback to local RAG on HTTP 429 or network timeouts so the assistant remains 100% available at $0 cost."
+    ],
+    tech: ["React", "Gemini API", "Cloudflare Workers", "RAG", "Edge Security", "Bilingual Search"],
+    openAssistantLabel: "Try Live AI Assistant"
+  },
   {
     id: "ai-3d-model-viewer",
     title: "AI-Assisted 3D Model Viewer",
@@ -337,6 +367,17 @@ export default function EngineeringProjects() {
                           {project.liveLabel}
                           <FaExternalLinkAlt className="text-xs" />
                         </a>
+                      )}
+
+                      {project.openAssistantLabel && (
+                        <button
+                          type="button"
+                          onClick={() => window.dispatchEvent(new Event("open-ai-assistant"))}
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium text-white bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 hover:from-blue-500 hover:to-purple-500 shadow-[0_0_20px_rgba(59,130,246,0.3)] transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                        >
+                          <FaComments className="text-xs" />
+                          {project.openAssistantLabel}
+                        </button>
                       )}
                     </div>
                   </div>
