@@ -12,6 +12,7 @@ import BackgroundMusic from "./components/BackgroundMusic"
 import Footer from "./components/sections/Footer"
 
 const EngineeringProjects = lazy(() => import("./pages/EngineeringProjects"))
+const AIAssistant = lazy(() => import("./components/AIAssistant"))
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -44,6 +45,9 @@ function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <BackgroundMusic />
+      <Suspense fallback={null}>
+        <AIAssistant />
+      </Suspense>
     </div>
   )
 }

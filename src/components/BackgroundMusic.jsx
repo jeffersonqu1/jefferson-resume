@@ -39,7 +39,7 @@ export default function BackgroundMusic() {
       aria-label={playing ? "Pause background music" : "Play background music"}
       aria-pressed={playing}
       title={playing ? "Pause music" : "Play music"}
-      className={`fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full flex items-center justify-center backdrop-blur-md border transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+      className={`fixed bottom-5 left-5 z-40 w-11 h-11 rounded-full flex items-center justify-center backdrop-blur-md border transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
         playing
           ? "bg-cyan-500/20 border-cyan-400/60 text-cyan-300 shadow-[0_0_20px_rgba(6,182,212,0.35)]"
           : "bg-[#0f172a]/80 border-white/20 text-gray-300 hover:text-white hover:border-cyan-400/50"

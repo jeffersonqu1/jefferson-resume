@@ -1,0 +1,395 @@
+import { useEffect, useRef, useState } from "react"
+import { useLocation, useNavigate } from "react-router-dom"
+import {
+  FaRobot,
+  FaTimes,
+  FaPaperPlane,
+  FaTrashAlt,
+  FaArrowRight,
+  FaExternalLinkAlt,
+  FaDownload
+} from "react-icons/fa"
+import { starterPrompts } from "../data/portfolioKnowledge"
+import {
+  answerLocally,
+  buildRagContext,
+  detectChinese,
+  retrievePortfolioChunks
+} from "../utils/portfolioSearch"
+
+const PROXY_URL = import.meta.env.VITE_AI_PROXY_URL?.trim() || ""
+const MAX_INPUT_LEN = 300
+
+const welcomeMessage = {
+  id: "welcome",
+  role: "assistant",
+  text: "Hi! Ask me anything about Jefferson's Full-Stack & AI engineering experience, projects, or search sections on this site. (支持中英文提问)",
+  actions: [],
+  sources: [],
+  mode: PROXY_URL ? "gemini" : "local"
+}
+
+export default function AIAssistant() {
+  const [open, setOpen] = useState(false)
+  const [input, setInput] = useState("")
+  const [loading, setLoading] = useState(false)
+  const [proxyDegraded, setProxyDegraded] = useState(false)
+  const [messages, setMessages] = useState([welcomeMessage])
+
+  const navigate = useNavigate()
+  const location = useLocation()
+  const scrollEndRef = useRef(null)
+  const inputRef = useRef(null)
+
+  useEffect(() => {
+    if (open) {
+      inputRef.current?.focus()
+    }
+  }, [open])
+
+  useEffect(() => {
+    scrollEndRef.current?.scrollIntoView({ behavior: "smooth" })
+  }, [messages, loading])
+
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setOpen(false)
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [open])
+
+  const handleAction = (action) => {
+    if (action.type === "section") {
+      if (location.pathname !== "/") {
+        navigate("/")
+        setTimeout(() => {
+          document.getElementById(action.target)?.scrollIntoView({ behavior: "smooth" })
+        }, 120)
+      } else {
+        document.getElementById(action.target)?.scrollIntoView({ behavior: "smooth" })
+      }
+      if (window.innerWidth < 640) setOpen(false)
+      return
+    }
+
+    if (action.type === "route") {
+      navigate(action.target)
+      if (window.innerWidth < 640) setOpen(false)
+      return
+    }
+
+    if (action.type === "resume") {
+      const link = document.createElement("a")
+      link.href = `${import.meta.env.BASE_URL}${action.target}`
+      link.download = action.target
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+      return
+    }
+
+    if (action.type === "external") {
+      window.open(action.target, "_blank", "noopener,noreferrer")
+    }
+  }
+
+  const sendMessage = async (rawText) => {
+    const query = rawText.trim().slice(0, MAX_INPUT_LEN)
+    if (!query || loading) return
+
+    const isZh = detectChinese(query)
+    const userMsg = { id: `u-${Date.now()}`, role: "user", text: query }
+    setMessages((prev) => [...prev, userMsg])
+    setInput("")
+    setLoading(true)
+
+    const retrieved = retrievePortfolioChunks(query, 3)
+    const localResult = answerLocally(query)
+
+    // Zero-cost local RAG path when proxy URL is not configured
+    if (!PROXY_URL) {
+      setTimeout(() => {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `a-${Date.now()}`,
+            role: "assistant",
+            text: localResult.text,
+            actions: localResult.actions,
+            sources: localResult.sources,
+            mode: "local"
+          }
+        ])
+        setLoading(false)
+      }, 180)
+      return
+    }
+
+    // Hybrid path: call free-tier Gemini Cloudflare Worker proxy, fallback seamlessly on 429/error
+    try {
+      const controller = new AbortController()
+      const timer = setTimeout(() => controller.abort(), 15000)
+
+      const recentHistory = messages
+        .filter((m) => m.id !== "welcome")
+        .slice(-4)
+        .map((m) => ({ role: m.role, text: m.text.slice(0, 300) }))
+
+      const res = await fetch(PROXY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          message: query,
+          lang: isZh ? "zh" : "en",
+          context: buildRagContext(retrieved),
+          history: recentHistory
+        })
+      })
+
+      clearTimeout(timer)
+
+      if (!res.ok) {
+        throw new Error(`Proxy returned ${res.status}`)
+      }
+
+      const data = await res.json()
+      if (!data?.reply) {
+        throw new Error("Empty reply from proxy")
+      }
+
+      setProxyDegraded(false)
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `a-${Date.now()}`,
+          role: "assistant",
+          text: data.reply,
+          actions: localResult.actions,
+          sources: localResult.sources,
+          mode: "gemini"
+        }
+      ])
+    } catch {
+      setProxyDegraded(true)
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `a-${Date.now()}`,
+          role: "assistant",
+          text: localResult.text,
+          actions: localResult.actions,
+          sources: localResult.sources,
+          mode: "fallback"
+        }
+      ])
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    sendMessage(input)
+  }
+
+  const resetChat = () => {
+    setMessages([welcomeMessage])
+    setInput("")
+  }
+
+  const statusLabel = !PROXY_URL
+    ? "Local RAG · $0"
+    : proxyDegraded
+      ? "Local Fallback · $0"
+      : "Gemini Free Tier · RAG"
+
+  return (
+    <>
+      {/* Floating Chat Drawer */}
+      {open && (
+        <aside
+          role="dialog"
+          aria-label="Jefferson Portfolio AI Assistant"
+          className="fixed bottom-20 right-4 sm:right-5 z-50 w-[375px] max-w-[calc(100vw-2rem)] h-[540px] max-h-[calc(100vh-7rem)] rounded-2xl bg-[#0b1120]/95 backdrop-blur-xl border border-cyan-400/30 shadow-[0_24px_70px_rgba(0,0,0,0.7)] flex flex-col overflow-hidden"
+        >
+          {/* Header */}
+          <div className="px-4 py-3.5 bg-gradient-to-r from-[#0f172a] via-[#13112a] to-[#0f172a] border-b border-white/10 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600/30 to-purple-600/30 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shrink-0">
+                <FaRobot className="text-base" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-sm font-bold text-white truncate">Jefferson AI</h2>
+                <p className="text-[11px] font-mono text-cyan-300/90 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  {statusLabel}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={resetChat}
+                aria-label="Clear conversation"
+                title="Clear chat"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              >
+                <FaTrashAlt className="text-xs" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close AI assistant"
+                title="Close (Esc)"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              >
+                <FaTimes className="text-sm" />
+              </button>
+            </div>
+          </div>
+
+          {/* Messages */}
+          <div
+            aria-live="polite"
+            className="flex-1 overflow-y-auto px-4 py-4 space-y-3.5"
+          >
+            {messages.map((msg) => {
+              const isUser = msg.role === "user"
+              const isZh = detectChinese(msg.text)
+
+              return (
+                <div
+                  key={msg.id}
+                  className={`flex flex-col ${isUser ? "items-end" : "items-start"}`}
+                >
+                  <div
+                    className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-line ${
+                      isUser
+                        ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-br-sm"
+                        : "bg-white/[0.05] text-gray-200 border border-white/10 rounded-bl-sm"
+                    }`}
+                  >
+                    {msg.text}
+                  </div>
+
+                  {/* Clickable Deep-Link Action Chips */}
+                  {!isUser && msg.actions?.length > 0 && (
+                    <div className="mt-2 flex flex-wrap gap-1.5 max-w-[92%]">
+                      {msg.actions.map((action) => (
+                        <button
+                          key={`${action.type}:${action.target}`}
+                          type="button"
+                          onClick={() => handleAction(action)}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-400/25 hover:bg-cyan-500/20 hover:border-cyan-400/50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                        >
+                          {action.type === "resume" ? (
+                            <FaDownload className="text-[10px]" />
+                          ) : action.type === "external" ? (
+                            <FaExternalLinkAlt className="text-[10px]" />
+                          ) : (
+                            <FaArrowRight className="text-[10px]" />
+                          )}
+                          {isZh ? action.labelZh || action.label : action.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Grounded Source Tags */}
+                  {!isUser && msg.sources?.length > 0 && (
+                    <p className="mt-1 text-[10px] font-mono text-gray-500">
+                      {isZh ? "信息来源: " : "Sources: "}
+                      {msg.sources.join(" · ")}
+                    </p>
+                  )}
+                </div>
+              )
+            })}
+
+            {/* Starter Quick Prompts (shown on fresh chat) */}
+            {messages.length === 1 && !loading && (
+              <div className="pt-1">
+                <p className="text-[11px] font-mono uppercase tracking-wider text-gray-500 mb-2">
+                  Quick Search
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {starterPrompts.map((item) => (
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={() => sendMessage(item.query)}
+                      className="text-xs px-3 py-1.5 rounded-full bg-purple-500/10 text-purple-200 border border-purple-400/25 hover:bg-purple-500/20 hover:border-purple-400/50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {loading && (
+              <div className="flex items-center gap-2 text-xs text-cyan-300/80 pl-1">
+                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-bounce" />
+                <span className="w-2 h-2 rounded-full bg-blue-400 animate-bounce [animation-delay:120ms]" />
+                <span className="w-2 h-2 rounded-full bg-purple-400 animate-bounce [animation-delay:240ms]" />
+                <span className="font-mono text-[11px] text-gray-400">Searching portfolio...</span>
+              </div>
+            )}
+
+            <div ref={scrollEndRef} />
+          </div>
+
+          {/* Input Bar */}
+          <form
+            onSubmit={handleSubmit}
+            className="p-3 border-t border-white/10 bg-[#080d19]/90 flex items-center gap-2"
+          >
+            <input
+              ref={inputRef}
+              type="text"
+              value={input}
+              maxLength={MAX_INPUT_LEN}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Ask about skills, projects, or resume..."
+              aria-label="Ask Jefferson AI"
+              className="flex-1 bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none transition-colors"
+            />
+            <button
+              type="submit"
+              disabled={!input.trim() || loading}
+              aria-label="Send message"
+              className="w-10 h-10 rounded-xl flex items-center justify-center bg-gradient-to-r from-blue-600 to-cyan-500 text-white hover:from-blue-500 hover:to-cyan-400 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            >
+              <FaPaperPlane className="text-xs" />
+            </button>
+          </form>
+        </aside>
+      )}
+
+      {/* Bottom-Right Floating Action Button */}
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-label={open ? "Close AI assistant" : "Open AI portfolio assistant"}
+        aria-expanded={open}
+        className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 px-4 h-12 rounded-full bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 text-white font-medium text-sm shadow-[0_0_26px_rgba(6,182,212,0.42)] hover:shadow-[0_0_34px_rgba(168,85,247,0.55)] hover:scale-[1.03] transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+      >
+        {open ? (
+          <>
+            <FaTimes className="text-sm" />
+            <span className="hidden sm:inline">Close</span>
+          </>
+        ) : (
+          <>
+            <FaRobot className="text-base" />
+            <span className="hidden sm:inline">Ask AI</span>
+          </>
+        )}
+      </button>
+    </>
+  )
+}
