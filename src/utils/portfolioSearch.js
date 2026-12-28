@@ -145,3 +145,65 @@ export function answerLocally(query) {
     mode: "local"
   }
 }
+
+const VERIFIED_SKILLS = [
+  { name: "React", patterns: ["react", "reactjs", "react.js", "frontend", "spa"] },
+  { name: "TypeScript / JS", patterns: ["typescript", "javascript", "es6", "ts"] },
+  { name: "Node.js / Express", patterns: ["node.js", "nodejs", "node", "express"] },
+  { name: "C# / .NET", patterns: ["c#", "csharp", ".net", "dotnet", "asp.net"] },
+  { name: "REST APIs & Microservices", patterns: ["rest", "restful", "api", "microservice", "microservices", "backend"] },
+  { name: "SQL Server / Databases", patterns: ["sql server", "mssql", "sql", "mysql", "mongodb", "database", "graph database"] },
+  { name: "Azure DevOps / CI/CD", patterns: ["azure", "devops", "ci/cd", "pipeline", "pipelines", "jenkins", "xunit", "agile"] },
+  { name: "AWS & Cloudflare Workers", patterns: ["aws", "cloudflare", "worker", "workers", "serverless", "edge", "cloud"] },
+  { name: "AI Agents & Multi-Agent", patterns: ["agent", "agents", "multi-agent", "sub-agent", "claude", "copilot", "mcp", "tool calling", "orchestration", "ai", "llm"] },
+  { name: "RAG & Prompt Engineering", patterns: ["rag", "retrieval", "prompt", "embedding", "vector", "gemini", "openai", "chatbot"] },
+  { name: "Three.js / 3D Systems", patterns: ["three.js", "threejs", "webgl", "3d", "glb", "ship", "marine", "cad"] },
+  { name: "Python & Automation", patterns: ["python", "automation", "scripting", "pipeline", "headless"] },
+  { name: "Unity / Godot", patterns: ["unity", "godot", "gdscript", "game", "isometric"] },
+  { name: "WordPress / PHP", patterns: ["wordpress", "php", "cms"] }
+]
+
+export function analyzeJobMatch(jdText = "") {
+  const isZh = detectChinese(jdText)
+  const norm = normalize(jdText)
+
+  const matchedSkills = VERIFIED_SKILLS.filter((skill) =>
+    skill.patterns.some((p) => {
+      if (p.length <= 2) {
+        return new RegExp(`(^|[^a-z0-9])${p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`, "i").test(norm)
+      }
+      return norm.includes(p)
+    })
+  ).map((s) => s.name)
+
+  const evidenceChunks = retrievePortfolioChunks(jdText, 3)
+  const fallbackChunks = evidenceChunks.length > 0 ? evidenceChunks : portfolioKnowledge.slice(0, 3)
+
+  let fitLabel = isZh ? "高度匹配" : "Strong Fit"
+  if (matchedSkills.length <= 2) {
+    fitLabel = isZh ? "核心全栈匹配" : "Core Engineering Fit"
+  } else if (matchedSkills.length >= 6) {
+    fitLabel = isZh ? "极高匹配" : "Excellent Fit"
+  }
+
+  const evidenceLines = fallbackChunks.map((chunk) =>
+    isZh ? `• ${chunk.titleZh}：${chunk.summaryZh}` : `• ${chunk.title}: ${chunk.summaryEn}`
+  )
+
+  const summaryText = isZh
+    ? matchedSkills.length > 0
+      ? `匹配结果（${fitLabel}）：共命中 ${matchedSkills.length} 项核心技能方向。\n\n相关经历与项目证据：\n${evidenceLines.join("\n")}`
+      : `该 JD 的关键词较为宽泛，以下是 Jefferson 最具代表性的全栈与 AI 工程经历供参考：\n${evidenceLines.join("\n")}`
+    : matchedSkills.length > 0
+      ? `Match Assessment (${fitLabel}): ${matchedSkills.length} verified skill areas aligned with this role.\n\nRelevant Experience & Project Evidence:\n${evidenceLines.join("\n")}`
+      : `Here is Jefferson's core Full-Stack & AI engineering background relevant to software engineering roles:\n${evidenceLines.join("\n")}`
+
+  return {
+    fitLabel,
+    matchedSkills,
+    summaryText,
+    actions: collectActions(fallbackChunks),
+    sources: fallbackChunks.map((c) => (isZh ? c.titleZh : c.title)),
+    ragContext: buildRagContext(fallbackChunks)
+  }
+}

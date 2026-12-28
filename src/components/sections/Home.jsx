@@ -1,15 +1,32 @@
 import { lazy, Suspense } from "react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { FaDownload } from "react-icons/fa"
 
 const HeroScene3D = lazy(() => import("../HeroScene3D"))
 const resumePdfUrl = `${import.meta.env.BASE_URL}Jefferson_Qu_Resume_FullStack_AI.pdf`
+
+const impactMetrics = [
+  { value: "5+ Years", label: "Full-Stack & Cloud", dot: "bg-cyan-400", targetType: "section", target: "experience" },
+  { value: "C# / .NET · React", label: "Enterprise Microservices", dot: "bg-blue-400", targetType: "section", target: "about" },
+  { value: "Multi-Agent & RAG", label: "Claude · Copilot · agy", dot: "bg-purple-400", targetType: "section", target: "architecture" },
+  { value: "3D Marine Data", label: "Ship Model & File Systems", dot: "bg-emerald-400", targetType: "section", target: "experience" },
+  { value: "M.A.Sc. CE", label: "Memorial University", dot: "bg-amber-400", targetType: "section", target: "about" }
+]
 
 function scrollToId(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
 }
 
 export const Home = () => {
+  const navigate = useNavigate()
+
+  const handleMetricClick = (metric) => {
+    if (metric.targetType === "route") {
+      navigate(metric.target)
+    } else {
+      scrollToId(metric.target)
+    }
+  }
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative pt-24 pb-12 overflow-hidden">
       <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 z-10">
@@ -78,6 +95,29 @@ export const Home = () => {
               Interactive 3D Core &middot; Move Cursor
             </p>
           </div>
+        </div>
+
+        {/* Impact Metrics Strip */}
+        <div
+          aria-label="Key engineering highlights"
+          className="mt-10 lg:mt-14 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"
+        >
+          {impactMetrics.map((metric) => (
+            <button
+              key={metric.value}
+              type="button"
+              onClick={() => handleMetricClick(metric)}
+              className="group text-left rounded-xl px-4 py-3.5 bg-white/[0.025] hover:bg-white/[0.05] backdrop-blur-md border border-white/10 hover:border-cyan-400/35 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            >
+              <div className="flex items-center gap-2 mb-1">
+                <span className={`w-1.5 h-1.5 rounded-full ${metric.dot} shrink-0`} />
+                <span className="text-sm sm:text-base font-bold text-white group-hover:text-cyan-200 transition-colors truncate">
+                  {metric.value}
+                </span>
+              </div>
+              <p className="text-xs text-gray-400 truncate pl-3.5">{metric.label}</p>
+            </button>
+          ))}
         </div>
       </div>
     </section>

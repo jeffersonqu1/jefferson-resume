@@ -14,12 +14,22 @@ export default function BackgroundMusic() {
     const handlePlay = () => setPlaying(true)
     const handlePause = () => setPlaying(false)
 
+    const handleToggleEvent = () => {
+      if (audio.paused) {
+        audio.play().catch(() => setPlaying(false))
+      } else {
+        audio.pause()
+      }
+    }
+
     audio.addEventListener("play", handlePlay)
     audio.addEventListener("pause", handlePause)
+    window.addEventListener("toggle-bg-music", handleToggleEvent)
 
     return () => {
       audio.removeEventListener("play", handlePlay)
       audio.removeEventListener("pause", handlePause)
+      window.removeEventListener("toggle-bg-music", handleToggleEvent)
       audio.pause()
     }
   }, [audio])

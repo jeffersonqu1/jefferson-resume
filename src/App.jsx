@@ -8,11 +8,14 @@ import { About } from "./components/sections/About"
 import "./index.css"
 import Rain from "./components/Rain"
 import { Experience } from "./components/sections/Experience"
+import { ArchitectureShowcase } from "./components/sections/ArchitectureShowcase"
+import { EngineeringLog } from "./components/sections/EngineeringLog"
 import BackgroundMusic from "./components/BackgroundMusic"
 import Footer from "./components/sections/Footer"
 
 const EngineeringProjects = lazy(() => import("./pages/EngineeringProjects"))
 const AIAssistant = lazy(() => import("./components/AIAssistant"))
+const CommandPalette = lazy(() => import("./components/CommandPalette"))
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -30,6 +33,8 @@ function App() {
               <About />
               <Rain />
               <Experience />
+              <ArchitectureShowcase />
+              <EngineeringLog />
               <Footer />
             </>
           }
@@ -47,6 +52,7 @@ function App() {
       <BackgroundMusic />
       <Suspense fallback={null}>
         <AIAssistant />
+        <CommandPalette />
       </Suspense>
     </div>
   )

@@ -83,7 +83,9 @@ export default {
       return Response.json({ error: "Invalid JSON body" }, { status: 400, headers })
     }
 
+    const mode = payload?.mode === "jd_match" ? "jd_match" : "chat"
     const message = String(payload?.message || "").trim().slice(0, MAX_MESSAGE_CHARS)
+    const jd = mode === "jd_match" ? String(payload?.jd || "").trim().slice(0, 1200) : ""
     const context = String(payload?.context || "").trim().slice(0, 2200)
     const lang = payload?.lang === "zh" ? "Chinese" : "English"
     const history = Array.isArray(payload?.history) ? payload.history.slice(-4) : []
@@ -92,22 +94,35 @@ export default {
       return Response.json({ error: "Message is required" }, { status: 400, headers })
     }
 
-    const systemInstruction = [
-      "You are Jefferson Qu's portfolio AI assistant.",
-      "Answer strictly using the retrieved portfolio context below. Never invent metrics, employers, or skills not in the context.",
-      "If a visitor asks unrelated coding, homework, or off-topic questions, politely explain you only answer questions about Jefferson Qu's experience, skills, and projects.",
-      `Reply concisely (under 110 words) in ${lang}.`,
-      "",
-      "RETRIEVED PORTFOLIO CONTEXT:",
-      context
-    ].join("\n")
+    const systemInstruction =
+      mode === "jd_match"
+        ? [
+            "You are Jefferson Qu's portfolio recruiter-fit analyst.",
+            "Evaluate how Jefferson Qu's verified experience and projects match the provided job description using ONLY the retrieved context below.",
+            "Never invent skills or metrics not in the context. Output 3 concise bullet points covering strongest technical overlap and concrete project proof.",
+            `Reply in ${lang} (under 130 words).`,
+            "",
+            "RETRIEVED PORTFOLIO CONTEXT:",
+            context
+          ].join("\n")
+        : [
+            "You are Jefferson Qu's portfolio AI assistant.",
+            "Answer strictly using the retrieved portfolio context below. Never invent metrics, employers, or skills not in the context.",
+            "If a visitor asks unrelated coding, homework, or off-topic questions, politely explain you only answer questions about Jefferson Qu's experience, skills, and projects.",
+            `Reply concisely (under 110 words) in ${lang}.`,
+            "",
+            "RETRIEVED PORTFOLIO CONTEXT:",
+            context
+          ].join("\n")
+
+    const userPrompt = mode === "jd_match" && jd ? `Job Description:\n${jd}\n\n${message}` : message
 
     const contents = [
       ...history.map((h) => ({
         role: h.role === "assistant" ? "model" : "user",
         parts: [{ text: String(h.text || "").slice(0, 300) }]
       })),
-      { role: "user", parts: [{ text: message }] }
+      { role: "user", parts: [{ text: userPrompt }] }
     ]
 
     let lastStatus = 502

@@ -3,6 +3,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom"
 const navLinks = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
+  { id: "architecture", label: "Architecture" },
 ]
 
 export const MobileMenu = ({ menuOpen, setMenuOpen }) => {
