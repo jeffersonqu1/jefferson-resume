@@ -51,6 +51,145 @@ body {
   animation: careerPanelIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes kenBurnsDrift {
+  0% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.085) translate3d(-1.4%, -0.9%, 0);
+  }
+  100% {
+    transform: scale(1.045) translate3d(1.1%, 0.7%, 0);
+  }
+}
+
+@keyframes beamFlow {
+  from {
+    stroke-dashoffset: 320;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hudScanSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.45;
+  }
+  55% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes portalRise {
+  0% {
+    transform: translate3d(0, 14px, 0) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(0, -56px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes scrubPlayhead {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes codeScanY {
+  0% {
+    transform: translateY(-20%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(115%);
+    opacity: 0;
+  }
+}
+
+.motion-ken-burns {
+  animation: kenBurnsDrift 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.motion-beam {
+  stroke-dasharray: 28 132;
+  animation: beamFlow 2.6s linear infinite;
+}
+
+.motion-beam-slow {
+  stroke-dasharray: 22 138;
+  animation: beamFlow 3.8s linear infinite;
+}
+
+.motion-scan-sweep {
+  animation: hudScanSweep 6.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.motion-portal-particle {
+  animation: portalRise 3.2s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.motion-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseRing 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.motion-playhead {
+  animation: scrubPlayhead 5.5s linear infinite;
+  will-change: transform;
+}
+
+.motion-code-scan {
+  animation: codeScanY 4.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.motion-paused,
+.motion-paused * {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
@@ -59,5 +198,15 @@ body {
   }
   .career-panel-enter {
     animation: none;
+  }
+  .motion-ken-burns,
+  .motion-beam,
+  .motion-beam-slow,
+  .motion-scan-sweep,
+  .motion-portal-particle,
+  .motion-pulse-ring,
+  .motion-playhead,
+  .motion-code-scan {
+    animation: none !important;
   }
 }

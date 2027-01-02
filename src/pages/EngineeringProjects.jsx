@@ -3,7 +3,6 @@ import { Link } from "react-router-dom"
 import {
   FaArrowLeft,
   FaExternalLinkAlt,
-  FaExpandAlt,
   FaTimes,
   FaCube,
   FaCogs,
@@ -14,6 +13,7 @@ import {
   FaFileAlt
 } from "react-icons/fa"
 import { TiltCard } from "../components/TiltCard"
+import { ProjectMotionPreview } from "../components/ProjectMotionPreview"
 import Footer from "../components/sections/Footer"
 import chatbotVisual from "../assets/images/projects/hybrid-rag-ai-chatbot.webp"
 import viewerVisual from "../assets/images/projects/ai-3d-model-viewer.webp"
@@ -270,33 +270,22 @@ export default function EngineeringProjects() {
                   className="rounded-2xl bg-gradient-to-br from-[#0f172a]/85 via-[#0b1120]/90 to-[#0a0a0a]/95 border border-white/10 hover:border-cyan-400/30 shadow-[0_14px_45px_rgba(0,0,0,0.45)]"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 p-5 sm:p-8 items-center">
-                    {/* Project Visual Showcase */}
+                    {/* Project Visual Showcase (Animated Preview) */}
                     <div className={`lg:col-span-6 ${reverseLayout ? "lg:order-2" : ""}`}>
-                      <button
-                        type="button"
-                        onClick={() =>
+                      <ProjectMotionPreview
+                        projectId={project.id}
+                        image={project.image}
+                        imageAlt={project.imageAlt}
+                        onExpand={() =>
                           setLightboxImage({
+                            projectId: project.id,
                             src: project.image,
                             alt: project.imageAlt,
                             title: project.title,
                             eyebrow: project.eyebrow
                           })
                         }
-                        aria-label={`Expand visual for ${project.title}`}
-                        className="group relative block w-full overflow-hidden rounded-xl border border-white/15 bg-[#070b14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 cursor-zoom-in"
-                      >
-                        <img
-                          src={project.image}
-                          alt={project.imageAlt}
-                          loading="lazy"
-                          className="w-full aspect-video object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                        />
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/75 via-transparent to-transparent opacity-70 group-hover:opacity-45 transition-opacity" />
-                        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-black/70 text-gray-200 border border-white/15 backdrop-blur-sm group-hover:border-cyan-400/50 group-hover:text-cyan-200 transition-colors">
-                          <FaExpandAlt className="text-[10px]" />
-                          Preview
-                        </span>
-                      </button>
+                      />
 
                       {/* Architecture / Pipeline Flow Strip */}
                       <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -497,10 +486,11 @@ export default function EngineeringProjects() {
                 <FaTimes />
               </button>
             </div>
-            <img
-              src={lightboxImage.src}
-              alt={lightboxImage.alt}
-              className="w-full max-h-[75vh] object-contain bg-[#060911]"
+            <ProjectMotionPreview
+              projectId={lightboxImage.projectId}
+              image={lightboxImage.src}
+              imageAlt={lightboxImage.alt}
+              isLightbox
             />
           </div>
         </div>
