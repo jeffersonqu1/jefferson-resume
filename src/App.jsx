@@ -14,6 +14,7 @@ import BackgroundMusic from "./components/BackgroundMusic"
 import Footer from "./components/sections/Footer"
 
 const EngineeringProjects = lazy(() => import("./pages/EngineeringProjects"))
+const ContactPage = lazy(() => import("./pages/ContactPage"))
 const AIAssistant = lazy(() => import("./components/AIAssistant"))
 const CommandPalette = lazy(() => import("./components/CommandPalette"))
 
@@ -44,6 +45,14 @@ function App() {
           element={
             <Suspense fallback={<div className="h-screen flex items-center justify-center text-gray-400">Loading Engineering Projects...</div>}>
               <EngineeringProjects />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/contact"
+          element={
+            <Suspense fallback={<div className="h-screen flex items-center justify-center text-gray-400">Loading Contact Page...</div>}>
+              <ContactPage />
             </Suspense>
           }
         />

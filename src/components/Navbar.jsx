@@ -81,6 +81,16 @@ export const Navbar = ({ menuOpen, setMenuOpen }) => {
             >
               Projects
             </Link>
+            <Link
+              to="/contact"
+              className={`text-sm font-medium tracking-wide uppercase transition-colors duration-200 ${
+                location.pathname === "/contact"
+                  ? "text-cyan-300"
+                  : "text-gray-400 hover:text-white"
+              }`}
+            >
+              Contact
+            </Link>
             <button
               type="button"
               onClick={() => window.dispatchEvent(new Event("open-command-palette"))}

@@ -50,6 +50,16 @@ export const MobileMenu = ({ menuOpen, setMenuOpen }) => {
       >
         Projects
       </Link>
+      <Link
+        to="/contact"
+        onClick={() => setMenuOpen(false)}
+        className={`text-2xl font-semibold my-4 transition-all duration-300
+                    ${location.pathname === "/contact" ? "text-cyan-300" : "text-gray-300 hover:text-white"}
+                    ${menuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"}`}
+        style={{ transitionDelay: menuOpen ? `${(navLinks.length + 1) * 80}ms` : "0ms" }}
+      >
+        Contact
+      </Link>
     </div>
   )
 }

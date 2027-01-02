@@ -128,6 +128,15 @@ export default function CommandPalette() {
         run: () => navigate("/projects")
       },
       {
+        id: "nav-contact",
+        group: "Navigate",
+        label: "Contact Me Form (Database Backed)",
+        hint: "Leave your name, email & message directly",
+        keywords: "contact message form inquiry hire 联系 留言",
+        icon: FaEnvelope,
+        run: () => navigate("/contact")
+      },
+      {
         id: "demo-3d-viewer",
         group: "Live Demos & Contact",
         label: "Launch AI-Assisted 3D Model Viewer",

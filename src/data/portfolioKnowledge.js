@@ -285,16 +285,16 @@ export const portfolioKnowledge = [
       `Resume PDF available at /${RESUME_PDF_PATH}`
     ],
     action: {
+      label: "Open Contact Form",
+      labelZh: "前往 Contact Me 留言页",
+      type: "route",
+      target: "/contact"
+    },
+    secondaryAction: {
       label: "Download Resume PDF",
       labelZh: "下载最新 PDF 简历",
       type: "resume",
       target: RESUME_PDF_PATH
-    },
-    secondaryAction: {
-      label: "Open LinkedIn",
-      labelZh: "打开 LinkedIn",
-      type: "external",
-      target: "https://www.linkedin.com/in/zhaopeng-qu/"
     }
   }
 ]
