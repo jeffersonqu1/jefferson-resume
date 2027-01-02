@@ -65,10 +65,12 @@ function escapeHtml(str) {
 
 async function sendResendNotification(env, record) {
   const resendKey = String(env.RESEND_API_KEY || "").trim()
-  if (!resendKey) return
+  if (!resendKey) {
+    return { sent: false, reason: "RESEND_API_KEY not configured" }
+  }
 
-  const toEmail = String(env.CONTACT_NOTIFY_EMAIL || "Jeffersonqu0428@gmail.com").trim()
-  const fromEmail = String(env.RESEND_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>").trim()
+  const toEmail = String(env.CONTACT_NOTIFY_EMAIL || "jeffersonqu0428@gmail.com").trim().toLowerCase()
+  const fromEmail = String(env.RESEND_FROM_EMAIL || "onboarding@resend.dev").trim()
 
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #111827; max-width: 600px;">
@@ -85,7 +87,7 @@ async function sendResendNotification(env, record) {
   `
 
   try {
-    await fetch("https://api.resend.com/emails", {
+    const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${resendKey}`,
@@ -99,8 +101,13 @@ async function sendResendNotification(env, record) {
         html
       })
     })
-  } catch {
-    // Non-blocking: D1 database record is already saved
+    const body = await res.json().catch(() => ({}))
+    if (!res.ok) {
+      return { sent: false, status: res.status, reason: body?.message || body?.name || `HTTP ${res.status}` }
+    }
+    return { sent: true, emailId: body?.id || null }
+  } catch (err) {
+    return { sent: false, reason: err?.message || "Network error calling Resend" }
   }
 }
 
@@ -161,13 +168,9 @@ async function handleContactPost(request, env, ctx, headers) {
     const insertedId = result?.meta?.last_row_id ?? 0
     const record = { id: insertedId, name, email, topic, company, description }
 
-    if (ctx && typeof ctx.waitUntil === "function") {
-      ctx.waitUntil(sendResendNotification(env, record))
-    } else {
-      await sendResendNotification(env, record)
-    }
+    const emailStatus = await sendResendNotification(env, record)
 
-    return Response.json({ ok: true, id: insertedId }, { status: 201, headers })
+    return Response.json({ ok: true, id: insertedId, emailNotified: emailStatus.sent, emailStatus }, { status: 201, headers })
   } catch {
     return Response.json(
       { error: "Failed to save your message. Please try again or email directly." },
